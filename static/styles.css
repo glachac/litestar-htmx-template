@@ -1,0 +1,10 @@
+body {
+    font-family: sans-serif;
+    margin: 2rem;
+}
+
+.word-box, .word-result {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid #ccc;
+}

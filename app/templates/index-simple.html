@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<button  class="btn btn-primary" hx-get="/word" hx-target="#word-area" hx-swap="innerHTML">
+    Get a word
+</button>
+
+<div id="word-area" class="word-box">
+    Click the button to get a word.
+</div>
+
+<hr>
+
+<h2>External API Example</h2>
+<button  class="btn btn-primary" hx-get="/todo" hx-target="#todo-area" hx-swap="innerHTML">
+    Fetch Todo
+</button>
+
+<div id="todo-area"></div>
+<h2 class="text-2xl font-semibold mt-8">Submit a Word</h2>
+
+<form
+    hx-post="/submit-word"
+    hx-target="#form-result"
+    hx-swap="innerHTML"
+    class="mt-4 space-y-4"
+>
+    <input
+        type="text"
+        name="word"
+        placeholder="Enter a word"
+        class="input input-bordered w-full max-w-xs"
+        required
+    />
+
+    <button class="btn btn-primary" type="submit">
+        Submit
+    </button>
+</form>
+
+<div id="form-result" class="mt-4"></div>
+
+{% endblock %}

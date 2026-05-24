@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+    <!-- Random Word Card -->
+    <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+            <h2 class="card-title text-primary">Random Word Generator</h2>
+            <p>Click the button to fetch a random word.</p>
+
+            <button
+                class="btn btn-primary mt-4"
+                hx-get="/word"
+                hx-target="#word-area"
+                hx-swap="innerHTML"
+            >
+                Get a word
+            </button>
+
+            <div id="word-area" class="mt-4">
+                <div class="alert alert-info">
+                    Click the button to get a word.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- External API Card -->
+    <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+            <h2 class="card-title text-secondary">External API Example</h2>
+            <p>Fetch a sample TODO item from JSONPlaceholder.</p>
+
+            <button
+                class="btn btn-secondary mt-4"
+                hx-get="/todo"
+                hx-target="#todo-area"
+                hx-swap="innerHTML"
+            >
+                Fetch Todo
+            </button>
+
+            <div id="todo-area" class="mt-4"></div>
+        </div>
+    </div>
+
+</div>
+
+<div class="divider my-10">Submit a Word</div>
+
+<!-- Form Card -->
+<div class="card bg-base-100 shadow-xl max-w-lg">
+    <div class="card-body">
+        <h2 class="card-title text-accent">Submit a Word</h2>
+        <p>Send a word to the server using an HTMX form.</p>
+
+        <form
+            hx-post="/submit-word"
+            hx-target="#form-result"
+            hx-swap="innerHTML"
+            class="mt-4 space-y-4"
+        >
+            <input
+                type="text"
+                name="word"
+                placeholder="Enter a word"
+                class="input input-bordered w-full"
+                required
+            />
+            <button class="btn btn-accent w-full" type="submit">
+                Submit
+            </button>
+        </form>
+
+        <div id="form-result" class="mt-4"></div>
+    </div>
+</div>
+
+{% endblock %}
